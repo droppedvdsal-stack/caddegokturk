@@ -10,16 +10,15 @@
   <style>
     :root {
       --red-primary: #d91c24;
-      --red-deep: #9e0e15;
-      --red-soft: #ff4d55;
-      --bg-white: #ffffff;
+      --red-deep: #990d14;
+      --red-bright: #ff3b44;
       --text-dark: #18181b;
       --text-muted: #52525b;
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.9);
-      --glass-shadow: 0 18px 45px rgba(180, 20, 30, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --radius-xl: 28px;
-      --radius-lg: 20px;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 14px 36px rgba(185, 22, 32, 0.10), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
       --radius-pill: 999px;
     }
 
@@ -31,122 +30,88 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-dark);
-      background: linear-gradient(180deg, #ffffff 0%, #fff5f5 48%, #ffffff 100%);
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.55;
+      background-color: #fff8f8;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 92, 100, 0.28) 0%, rgba(255, 92, 100, 0) 42%),
+        radial-gradient(circle at 88% 18%, rgba(217, 28, 36, 0.22) 0%, rgba(217, 28, 36, 0) 45%),
+        radial-gradient(circle at 20% 55%, rgba(255, 130, 136, 0.22) 0%, rgba(255, 130, 136, 0) 48%),
+        radial-gradient(circle at 85% 82%, rgba(217, 28, 36, 0.20) 0%, rgba(217, 28, 36, 0) 46%),
+        linear-gradient(180deg, #ffffff 0%, #fff4f4 50%, #ffffff 100%);
+      background-size: 130% 130%;
+      animation: liquidBgShift 14s ease-in-out infinite alternate;
     }
 
-    .liquid-stage {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .blob {
-      position: absolute;
-      border-radius: 42% 58% 65% 35% / 45% 38% 62% 55%;
-      filter: blur(42px);
-      opacity: 0.42;
-      animation: morphFloat 14s ease-in-out infinite alternate;
-    }
-
-    .blob-1 {
-      width: 420px;
-      height: 420px;
-      top: -90px;
-      left: -100px;
-      background: radial-gradient(circle at 30% 30%, #ff6b72, #d91c24);
-    }
-
-    .blob-2 {
-      width: 360px;
-      height: 360px;
-      top: 22%;
-      right: -90px;
-      background: radial-gradient(circle at 70% 30%, #ff9aa0, #e6242d);
-      animation-delay: -4s;
-      animation-duration: 17s;
-    }
-
-    .blob-3 {
-      width: 460px;
-      height: 460px;
-      bottom: -140px;
-      left: 20%;
-      background: radial-gradient(circle at 40% 60%, #ffd1d4, #d91c24 85%);
-      animation-delay: -8s;
-      animation-duration: 20s;
-    }
-
-    @keyframes morphFloat {
+    @keyframes liquidBgShift {
       0% {
-        transform: translate(0, 0) scale(1) rotate(0deg);
-        border-radius: 42% 58% 65% 35% / 45% 38% 62% 55%;
+        background-position: 0% 0%;
       }
       50% {
-        transform: translate(28px, -22px) scale(1.07) rotate(12deg);
-        border-radius: 58% 42% 38% 62% / 60% 44% 56% 40%;
+        background-position: 60% 40%;
       }
       100% {
-        transform: translate(-20px, 24px) scale(0.96) rotate(-10deg);
-        border-radius: 36% 64% 55% 45% / 48% 60% 40% 52%;
+        background-position: 100% 80%;
       }
     }
 
+    /* Mobil GPU yirtilmasini onleyen temiz Liquid Glass yuzeyi */
     .glass {
       position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      isolation: isolate;
+      transform: translateZ(0);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.90) 0%,
+        rgba(255, 250, 250, 0.78) 60%,
+        rgba(255, 238, 239, 0.82) 100%
+      );
       border: 1.5px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      overflow: hidden;
+      border-radius: var(--radius-xl);
     }
 
-    .glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0.65) 0%,
-        rgba(255, 255, 255, 0.12) 45%,
-        rgba(255, 77, 85, 0.08) 100%
-      );
-      pointer-events: none;
+    @supports (backdrop-filter: blur(12px)) {
+      .glass {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
+    /* Sticky Navbar */
     header.nav-wrap {
       position: sticky;
-      top: 12px;
-      z-index: 50;
+      top: 10px;
+      z-index: 100;
       padding: 0 12px;
     }
 
     nav.navbar {
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
       border-radius: var(--radius-pill);
-      padding: 10px 16px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(217, 28, 36, 0.14);
+      box-shadow: 0 10px 28px rgba(185, 22, 32, 0.12);
     }
 
     .brand {
@@ -156,102 +121,133 @@
       text-decoration: none;
       color: var(--text-dark);
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       letter-spacing: -0.02em;
       min-width: 0;
+      flex: 1;
     }
 
-    .brand span:last-child {
+    .brand-badge {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--red-bright), var(--red-primary), var(--red-deep));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 16px rgba(217, 28, 36, 0.32);
+    }
+
+    .brand-text {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .brand-badge {
-      flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--red-primary), var(--red-deep));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 20px rgba(217, 28, 36, 0.35);
-    }
-
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-dark);
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 8px 14px;
+      font-size: 0.9rem;
+      padding: 8px 13px;
       border-radius: var(--radius-pill);
-      transition: all 0.25s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .nav-links a:hover {
-      background: rgba(217, 28, 36, 0.1);
+      background: rgba(217, 28, 36, 0.09);
       color: var(--red-primary);
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border: none;
       cursor: pointer;
       border-radius: var(--radius-pill);
       padding: 11px 18px;
       white-space: nowrap;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-red {
-      background: linear-gradient(135deg, var(--red-soft), var(--red-primary) 55%, var(--red-deep));
+      background: linear-gradient(135deg, var(--red-bright), var(--red-primary) 55%, var(--red-deep));
       color: #ffffff;
-      box-shadow: 0 12px 26px rgba(217, 28, 36, 0.32);
+      box-shadow: 0 10px 22px rgba(217, 28, 36, 0.28);
     }
 
     .btn-red:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(217, 28, 36, 0.42);
+      box-shadow: 0 14px 28px rgba(217, 28, 36, 0.38);
     }
 
     .btn-white {
-      background: rgba(255, 255, 255, 0.92);
+      background: #ffffff;
       color: var(--red-primary);
-      border: 1.5px solid rgba(217, 28, 36, 0.22);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1.5px solid rgba(217, 28, 36, 0.24);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
     }
 
     .btn-white:hover {
       transform: translateY(-2px);
-      background: #ffffff;
+      border-color: var(--red-primary);
     }
 
+    /* Quick Mobile Category Pills */
+    .mobile-pills {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 2px;
+      scrollbar-width: none;
+    }
+
+    .mobile-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-pills a {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(217, 28, 36, 0.18);
+      color: var(--text-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Hero */
     .hero {
-      padding: 28px 0 22px;
+      padding: 20px 0 18px;
     }
 
     .hero-card {
-      border-radius: var(--radius-xl);
-      padding: 28px;
+      padding: 26px;
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 24px;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 22px;
       align-items: center;
     }
 
@@ -261,17 +257,17 @@
       gap: 8px;
       background: rgba(217, 28, 36, 0.1);
       color: var(--red-primary);
-      border: 1px solid rgba(217, 28, 36, 0.22);
-      padding: 7px 14px;
+      border: 1px solid rgba(217, 28, 36, 0.2);
+      padding: 6px 13px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .pulse-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #16a34a;
       animation: pulseGreen 1.8s infinite;
@@ -279,13 +275,13 @@
 
     @keyframes pulseGreen {
       0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
-      70% { box-shadow: 0 0 0 9px rgba(22, 163, 74, 0); }
+      70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
       100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
     }
 
     h1 {
-      font-size: clamp(1.9rem, 4.2vw, 3rem);
-      line-height: 1.12;
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      line-height: 1.13;
       letter-spacing: -0.03em;
       margin-bottom: 12px;
     }
@@ -296,8 +292,8 @@
 
     .hero-desc {
       color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 20px;
+      font-size: 0.97rem;
+      margin-bottom: 18px;
       max-width: 560px;
     }
 
@@ -305,86 +301,78 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .mini-stat {
-      background: rgba(255, 255, 255, 0.82);
+      background: #ffffff;
       border: 1px solid rgba(217, 28, 36, 0.14);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 12px;
+      text-align: center;
     }
 
     .mini-stat strong {
       display: block;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--red-primary);
       font-weight: 800;
     }
 
     .mini-stat span {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
+    /* Red Feature Card */
     .showcase-box {
       border-radius: var(--radius-xl);
-      background: linear-gradient(155deg, var(--red-soft), var(--red-primary) 52%, var(--red-deep));
+      background: linear-gradient(150deg, var(--red-bright), var(--red-primary) 52%, var(--red-deep));
       color: #ffffff;
-      padding: 24px;
-      box-shadow: 0 22px 45px rgba(180, 20, 30, 0.28);
-      position: relative;
-      overflow: hidden;
+      padding: 22px;
+      box-shadow: 0 18px 38px rgba(185, 22, 32, 0.25);
     }
 
     .showcase-title {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       margin-bottom: 6px;
-      position: relative;
-      z-index: 1;
     }
 
     .showcase-sub {
       font-size: 0.9rem;
       opacity: 0.94;
-      margin-bottom: 16px;
-      position: relative;
-      z-index: 1;
+      margin-bottom: 14px;
     }
 
     .feature-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 1;
+      gap: 7px;
+      margin-bottom: 16px;
     }
 
     .chip {
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: var(--radius-pill);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
     .hours-box {
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       color: var(--text-dark);
       border-radius: var(--radius-lg);
-      padding: 15px;
-      position: relative;
-      z-index: 1;
+      padding: 14px;
     }
 
     .hours-box .top-line {
@@ -393,75 +381,83 @@
       justify-content: space-between;
       font-weight: 800;
       color: var(--red-primary);
+      font-size: 0.92rem;
       margin-bottom: 4px;
     }
 
     .hours-box p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
+    /* Sections */
     section {
-      padding: 22px 0;
+      padding: 20px 0;
     }
 
     .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .section-head h2 {
-      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
       letter-spacing: -0.02em;
     }
 
     .section-head p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     .info-card {
-      border-radius: var(--radius-xl);
-      padding: 22px;
+      padding: 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 42px rgba(217, 28, 36, 0.14);
     }
 
     .icon-ring {
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: rgba(217, 28, 36, 0.12);
+      background: rgba(217, 28, 36, 0.11);
       color: var(--red-primary);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       margin-bottom: 12px;
     }
 
     .info-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       margin-bottom: 6px;
+      color: var(--text-dark);
     }
 
     .info-card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
 
     .price-badge {
@@ -471,32 +467,37 @@
       color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
     }
 
+    /* Contact & Form */
     .contact-card {
-      border-radius: var(--radius-xl);
-      padding: 24px;
+      padding: 22px;
+    }
+
+    .contact-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
     }
 
     .contact-list {
       list-style: none;
       display: grid;
-      gap: 12px;
+      gap: 10px;
       margin-top: 12px;
     }
 
     .contact-item {
-      background: rgba(255, 255, 255, 0.82);
+      background: #ffffff;
       border: 1px solid rgba(217, 28, 36, 0.14);
       border-radius: var(--radius-lg);
-      padding: 12px 15px;
+      padding: 12px 14px;
     }
 
     .contact-item strong {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--red-primary);
@@ -508,7 +509,13 @@
       color: var(--text-dark);
       font-weight: 600;
       text-decoration: none;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      color: var(--red-primary);
+      text-decoration: underline;
     }
 
     form.quick-form {
@@ -523,14 +530,19 @@
       font-size: 0.92rem;
       padding: 11px 14px;
       border-radius: 14px;
-      border: 1.5px solid rgba(217, 28, 36, 0.2);
-      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(217, 28, 36, 0.22);
+      background: #ffffff;
       color: var(--text-dark);
       outline: none;
     }
 
+    input:focus, textarea:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(217, 28, 36, 0.12);
+    }
+
     .form-status {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: #15803d;
       min-height: 20px;
@@ -538,9 +550,9 @@
 
     footer {
       text-align: center;
-      padding: 24px 18px 36px;
+      padding: 24px 16px 40px;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
     @media (max-width: 900px) {
@@ -557,21 +569,19 @@
       .nav-links {
         display: none;
       }
+
+      .mobile-pills {
+        display: flex;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="liquid-stage" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-
   <header class="nav-wrap">
-    <nav class="navbar glass">
+    <nav class="navbar">
       <a href="#" class="brand">
         <span class="brand-badge">CG</span>
-        <span>Cadde Göktürk Büfe</span>
+        <span class="brand-text">Cadde Göktürk Büfe</span>
       </a>
       <div class="nav-links">
         <a href="#lezzetler">Lezzetler</a>
@@ -580,6 +590,11 @@
       </div>
       <a href="tel:02128435572" class="btn btn-red">Hemen Ara</a>
     </nav>
+    <div class="mobile-pills">
+      <a href="#lezzetler">Lezzetler</a>
+      <a href="#bilgilendirme">Bilgilendirme</a>
+      <a href="#iletisim">Adres &amp; İletişim</a>
+    </div>
   </header>
 
   <main class="container">
@@ -592,7 +607,7 @@
           </div>
           <h1>Cadde Göktürk <span>Döner &amp; Büfe</span></h1>
           <p class="hero-desc">
-            Dönerlerimiz her gün taze hazırlanmaktadır. Döner, sandviç, tost, hamburger ve açik ayran seçenekleriyle Göktürk Merkez'de hizmetinizdeyiz.
+            Dönerlerimiz her gün taze hazırlanmaktadır. Döner, sandviç, tost, hamburger ve açık ayran seçenekleriyle Göktürk Merkez'de günün her saati hizmetinizdeyiz.
           </p>
           <div class="hero-actions">
             <a href="tel:02128435572" class="btn btn-red">(0212) 843 55 72</a>
@@ -616,18 +631,19 @@
 
         <div class="showcase-box">
           <div class="showcase-title">Her Gün Taze Hazırlık</div>
-          <p class="showcase-sub">Döner, tost, hamburger, sandviç ve açik ayran bir arada.</p>
+          <p class="showcase-sub">Döner, tost, hamburger, sandviç ve açık ayran bir arada.</p>
           <div class="feature-chips">
             <span class="chip">Günlük Taze Döner</span>
             <span class="chip">Teslim Alma</span>
             <span class="chip">Teslimat</span>
+            <span class="chip">Kırmızı-Beyaz Konfor</span>
           </div>
           <div class="hours-box">
             <div class="top-line">
               <span>Çalışma Saatleri</span>
               <span>24 Saat Açık</span>
             </div>
-            <p>17:00 civarı genellikle çok yoğun değil.</p>
+            <p>17:00 civarı genellikle çok yoğun değil; hızlı servis için ideal saatler.</p>
           </div>
         </div>
       </div>
@@ -646,21 +662,21 @@
         <article class="info-card glass">
           <div class="icon-ring">🌯</div>
           <h3>Döner &amp; Dürüm</h3>
-          <p>Dönerlerimiz her gün taze hazırlanmaktadır. Özenle hazırlanan döner ve dürüm seçenekleri.</p>
+          <p>Dönerlerimiz her gün taze hazırlanmaktadır. Özenle hazırlanan döner ve dürüm seçenekleriyle her saat taze lezzet.</p>
           <span class="price-badge">Her Gün Taze</span>
         </article>
 
         <article class="info-card glass">
           <div class="icon-ring">🍔</div>
           <h3>Hamburger, Tost &amp; Sandviç</h3>
-          <p>Hızlı ve doyurucu seçenekler için sıcak tost, hamburger ve sandviç çeşitleri.</p>
+          <p>Hızlı ve doyurucu atıştırmalık arayanlar için sıcak tost, hamburger ve sandviç çeşitleri.</p>
           <span class="price-badge">Büfe Klasikleri</span>
         </article>
 
         <article class="info-card glass">
           <div class="icon-ring">🥛</div>
           <h3>Açık Ayran &amp; Servis</h3>
-          <p>Lezzetlerin yanında açik ayran seçenekleri; teslim alma veya teslimat imkanıyla.</p>
+          <p>Lezzetlerin yanında köpüklü açık ayran seçenekleri; teslim alma veya teslimat imkanıyla.</p>
           <span class="price-badge">Teslim Alma &amp; Teslimat</span>
         </article>
       </div>
@@ -679,7 +695,7 @@
           <div class="icon-ring">🕒</div>
           <h3>Çalışma Düzeni &amp; Yoğunluk</h3>
           <p>
-            İşletmemiz <strong>24 saat açıktır</strong>. Akşam <strong>17:00</strong> civarında genellikle çok yoğun değildir.
+            İşletmemiz <strong>24 saat açıktır</strong>. Akşam saat <strong>17:00</strong> civarında genellikle çok yoğun değildir; günün her saati uğrayabilirsiniz.
           </p>
         </div>
 
@@ -687,7 +703,7 @@
           <div class="icon-ring">📦</div>
           <h3>Sipariş &amp; Hizmet Seçenekleri</h3>
           <p>
-            <strong>Teslim alma</strong> ve <strong>teslimat</strong> seçenekleriyle hizmet verilir. Detaylı bilgi için telefon hattımızı arayabilirsiniz.
+            <strong>Teslim alma</strong> ve <strong>teslimat</strong> seçenekleriyle hizmet verilir. Detaylı bilgi ve sipariş için telefon hattımızı arayabilirsiniz.
           </p>
         </div>
       </div>
@@ -697,7 +713,7 @@
       <div class="section-head">
         <div>
           <h2>İletişim &amp; Adres</h2>
-          <p>Bize kolayca ulaşın veya not bırakın</p>
+          <p>Bize kolayca ulaşın veya hızlı not hazırlayın</p>
         </div>
       </div>
 
@@ -707,7 +723,7 @@
           <ul class="contact-list">
             <li class="contact-item">
               <strong>İşletme Adı</strong>
-              <span>Cadde Göktürk Büfe</span>
+              <span>Cadde Göktürk Büfe (Cadde Göktürk Döner)</span>
             </li>
             <li class="contact-item">
               <strong>Adres</strong>
@@ -733,37 +749,10 @@
 
         <div class="contact-card glass">
           <h3>Hızlı Bilgi / Sipariş Notu</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Aşağıya notunu yazıp aramadan önce sipariş özetini kolayca hazırlayabilirsin.
+          </p>
           <form class="quick-form" id="noteForm">
             <input type="text" id="customerName" placeholder="Adın" required />
             <input type="text" id="customerOrder" placeholder="Ürün veya not (örnek: Döner / Tost)" required />
-            <textarea id="customerNote" rows="3" placeholder="Eklemek istediğin not..."></textarea>
-            <button type="submit" class="btn btn-red">Notu Hazırla</button>
-            <div class="form-status" id="formStatus"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>Cadde Göktürk Büfe • Göktürk Merkez, Eyüpsultan / İstanbul • (0212) 843 55 72</p>
-  </footer>
-
-  <script>
-    const copyBtn = document.getElementById('copyPhoneBtn');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('02128435572');
-        copyBtn.textContent = 'Kopyalandı!';
-        setTimeout(() => {
-          copyBtn.textContent = 'Telefonu Kopyala';
-        }, 1800);
-      } catch {
-        copyBtn.textContent = '(0212) 843 55 72';
-      }
-    });
-
-    const form = document.getElementById('noteForm');
-    const statusEl = document.getElementById('formStatus');
-    form.addEventListener('submit', (e) => {
- 
+            <textarea id="c
