@@ -14,7 +14,6 @@
       --red-bright: #ff3b44;
       --text-dark: #18181b;
       --text-muted: #52525b;
-      --glass-bg: rgba(255, 255, 255, 0.84);
       --glass-border: rgba(255, 255, 255, 0.96);
       --glass-shadow: 0 14px 36px rgba(185, 22, 32, 0.10), 0 2px 8px rgba(0, 0, 0, 0.04);
       --radius-xl: 26px;
@@ -51,18 +50,11 @@
     }
 
     @keyframes liquidBgShift {
-      0% {
-        background-position: 0% 0%;
-      }
-      50% {
-        background-position: 60% 40%;
-      }
-      100% {
-        background-position: 100% 80%;
-      }
+      0% { background-position: 0% 0%; }
+      50% { background-position: 60% 40%; }
+      100% { background-position: 100% 80%; }
     }
 
-    /* Mobil GPU yirtilmasini onleyen temiz Liquid Glass yuzeyi */
     .glass {
       position: relative;
       isolation: isolate;
@@ -92,7 +84,6 @@
       padding: 0 16px;
     }
 
-    /* Sticky Navbar */
     header.nav-wrap {
       position: sticky;
       top: 10px;
@@ -168,7 +159,6 @@
       color: var(--red-primary);
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -213,7 +203,6 @@
       border-color: var(--red-primary);
     }
 
-    /* Quick Mobile Category Pills */
     .mobile-pills {
       display: none;
       gap: 8px;
@@ -238,7 +227,6 @@
       white-space: nowrap;
     }
 
-    /* Hero */
     .hero {
       padding: 20px 0 18px;
     }
@@ -331,7 +319,6 @@
       font-weight: 600;
     }
 
-    /* Red Feature Card */
     .showcase-box {
       border-radius: var(--radius-xl);
       background: linear-gradient(150deg, var(--red-bright), var(--red-primary) 52%, var(--red-deep));
@@ -390,7 +377,6 @@
       color: var(--text-muted);
     }
 
-    /* Sections */
     section {
       padding: 20px 0;
     }
@@ -471,7 +457,6 @@
       border-radius: var(--radius-pill);
     }
 
-    /* Contact & Form */
     .contact-card {
       padding: 22px;
     }
@@ -607,7 +592,7 @@
           </div>
           <h1>Cadde Göktürk <span>Döner &amp; Büfe</span></h1>
           <p class="hero-desc">
-            Dönerlerimiz her gün taze hazırlanmaktadır. Döner, sandviç, tost, hamburger ve açık ayran seçenekleriyle Göktürk Merkez'de günün her saati hizmetinizdeyiz.
+            Dönemlerimiz her gün taze hazırlanmaktadır. Döner, sandviç, tost, hamburger ve açık ayran seçenekleriyle Göktürk Merkez'de hizmetinizdeyiz.
           </p>
           <div class="hero-actions">
             <a href="tel:02128435572" class="btn btn-red">(0212) 843 55 72</a>
@@ -616,7 +601,7 @@
           <div class="stats-row">
             <div class="mini-stat">
               <strong>5,0 ★</strong>
-              <span>Müşteri Puanı</span>
+              <span>4 Değerlendirme</span>
             </div>
             <div class="mini-stat">
               <strong>24 Saat</strong>
@@ -624,26 +609,26 @@
             </div>
             <div class="mini-stat">
               <strong>₺400–600</strong>
-              <span>Ortalama Aralık</span>
+              <span>Fiyat Aralığı</span>
             </div>
           </div>
         </div>
 
         <div class="showcase-box">
-          <div class="showcase-title">Her Gün Taze Hazırlık</div>
-          <p class="showcase-sub">Döner, tost, hamburger, sandviç ve açık ayran bir arada.</p>
+          <div class="showcase-title">Cadde Göktürk Döner</div>
+          <p class="showcase-sub">Hamburger &amp; Tost • Döner &amp; Sandviç • Açık Ayran</p>
           <div class="feature-chips">
-            <span class="chip">Günlük Taze Döner</span>
+            <span class="chip">Her Gün Taze</span>
             <span class="chip">Teslim Alma</span>
             <span class="chip">Teslimat</span>
-            <span class="chip">Kırmızı-Beyaz Konfor</span>
+            <span class="chip">5,0 Puan (4)</span>
           </div>
           <div class="hours-box">
             <div class="top-line">
               <span>Çalışma Saatleri</span>
               <span>24 Saat Açık</span>
             </div>
-            <p>17:00 civarı genellikle çok yoğun değil; hızlı servis için ideal saatler.</p>
+            <p>17:00 civarı genellikle çok yoğun değil.</p>
           </div>
         </div>
       </div>
@@ -662,21 +647,21 @@
         <article class="info-card glass">
           <div class="icon-ring">🌯</div>
           <h3>Döner &amp; Dürüm</h3>
-          <p>Dönerlerimiz her gün taze hazırlanmaktadır. Özenle hazırlanan döner ve dürüm seçenekleriyle her saat taze lezzet.</p>
+          <p>Dönemlerimiz her gün taze hazırlanmaktadır. Özenle hazırlanan döner ve dürüm seçenekleri.</p>
           <span class="price-badge">Her Gün Taze</span>
         </article>
 
         <article class="info-card glass">
           <div class="icon-ring">🍔</div>
           <h3>Hamburger, Tost &amp; Sandviç</h3>
-          <p>Hızlı ve doyurucu atıştırmalık arayanlar için sıcak tost, hamburger ve sandviç çeşitleri.</p>
+          <p>Hızlı ve doyurucu seçenekler için sıcak tost, hamburger ve sandviç çeşitleri.</p>
           <span class="price-badge">Büfe Klasikleri</span>
         </article>
 
         <article class="info-card glass">
           <div class="icon-ring">🥛</div>
           <h3>Açık Ayran &amp; Servis</h3>
-          <p>Lezzetlerin yanında köpüklü açık ayran seçenekleri; teslim alma veya teslimat imkanıyla.</p>
+          <p>Lezzetlerin yanında açık ayran seçenekleri; teslim alma veya teslimat imkanıyla.</p>
           <span class="price-badge">Teslim Alma &amp; Teslimat</span>
         </article>
       </div>
@@ -695,7 +680,7 @@
           <div class="icon-ring">🕒</div>
           <h3>Çalışma Düzeni &amp; Yoğunluk</h3>
           <p>
-            İşletmemiz <strong>24 saat açıktır</strong>. Akşam saat <strong>17:00</strong> civarında genellikle çok yoğun değildir; günün her saati uğrayabilirsiniz.
+            İşletmemiz <strong>24 saat açıktır</strong>. Akşam <strong>17:00</strong> civarında genellikle çok yoğun değildir.
           </p>
         </div>
 
@@ -703,7 +688,7 @@
           <div class="icon-ring">📦</div>
           <h3>Sipariş &amp; Hizmet Seçenekleri</h3>
           <p>
-            <strong>Teslim alma</strong> ve <strong>teslimat</strong> seçenekleriyle hizmet verilir. Detaylı bilgi ve sipariş için telefon hattımızı arayabilirsiniz.
+            <strong>Teslim alma</strong> ve <strong>teslimat</strong> seçenekleriyle hizmet verilir. Detaylı bilgi için telefon hattımızı arayabilirsiniz.
           </p>
         </div>
       </div>
@@ -713,7 +698,7 @@
       <div class="section-head">
         <div>
           <h2>İletişim &amp; Adres</h2>
-          <p>Bize kolayca ulaşın veya hızlı not hazırlayın</p>
+          <p>Bize kolayca ulaşın veya not bırakın</p>
         </div>
       </div>
 
@@ -723,7 +708,7 @@
           <ul class="contact-list">
             <li class="contact-item">
               <strong>İşletme Adı</strong>
-              <span>Cadde Göktürk Büfe (Cadde Göktürk Döner)</span>
+              <span>Cadde Göktürk Büfe</span>
             </li>
             <li class="contact-item">
               <strong>Adres</strong>
@@ -749,10 +734,27 @@
 
         <div class="contact-card glass">
           <h3>Hızlı Bilgi / Sipariş Notu</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">
-            Aşağıya notunu yazıp aramadan önce sipariş özetini kolayca hazırlayabilirsin.
-          </p>
           <form class="quick-form" id="noteForm">
             <input type="text" id="customerName" placeholder="Adın" required />
             <input type="text" id="customerOrder" placeholder="Ürün veya not (örnek: Döner / Tost)" required />
-            <textarea id="c
+            <textarea id="customerNote" rows="3" placeholder="Eklemek istediğin not..."></textarea>
+            <button type="submit" class="btn btn-red">Notu Hazırla</button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Cadde Göktürk Büfe • Göktürk Merkez, Eyüpsultan / İstanbul • (0212) 843 55 72</p>
+  </footer>
+
+  <script>
+    const copyBtn = document.getElementById('copyPhoneBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('02128435572');
+        copyBtn.textContent = 'Kopyalandı!';
+        setTimeout(() => {
+          copyBtn.te
